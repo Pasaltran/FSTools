@@ -1,4 +1,4 @@
-FiberSense Plugin Tools - version 1.1.0 (QGIS 4.0 or newer)
+FiberSense Plugin Tools - version 1.2.0 (QGIS 4.0 or newer)
 ===========================================================
 
 Install: QGIS > Plugins > Manage and Install Plugins > Settings > Add
@@ -18,8 +18,17 @@ max offset (1-25 m). Sections beyond the max offset are drawn thin black.
 Designed for national-scale networks: the utility is read once and pipes away
 from the duct are not geometry-processed.
   Layers must use a projected CRS in metres (see Select Best CRS).
-  Outputs: heat map layers, results table, optional GPKG/SHP (one per heat
-  map), Excel results table, KMZ (requires the "KML Tools" plugin).
+  Several Duct and/or Utility layers can be selected: every Duct x Utility
+  pair runs as a batch, each in its own "<Duct> vs <Utility>" layer group,
+  plus a Batch summary comparing them.
+  Area polygons (optional) + name field: results per area and for
+  "Outside all areas".
+  Circuit name field (default "name"): circuit efficiency per circuit and per
+  layer - utility within each offset / circuit length, as % and Fiber:Utility.
+  "Max offset only": one band within the max offset instead of 1 m steps.
+  Outputs: heat map layers and results table in the project; with an output
+  folder, <Duct>_vs_<Utility>_* GeoPackages, Excel and KMZ (KMZ needs the
+  "KML Tools" plugin), and Batch_summary.xlsx for a batch.
   "Include the whole Utility network" off = much smaller output around the duct.
 
 Circuit Efficiency V2
