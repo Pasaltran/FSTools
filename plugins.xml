@@ -54,24 +54,36 @@
             <deprecated>False</deprecated>
             <tags>fibersense,poilookup,circuitandsplicebuilder</tags>
         </pyqgis_plugin>
-        <pyqgis_plugin name="FiberSense Toolset" version="1.3.1">
+        <pyqgis_plugin name="FiberSense Toolset" version="1.3.2">
             <description>Collection of FiberSense Tools</description>
             <about>Collection of Tools for FiberSense. Includes Heat Map Generation V3 (built for
             national-scale utility networks), Circuit Efficiency, POI Lookup,
             Circuit Overlap Analysis &amp; Selection, Select Best CRS and Circuit/Splice
             Builder along with some Thames tools. QGIS 4 (Qt6) release; QGIS 3 users are offered 0.3.0.</about>
-            <version>1.3.1</version>
+            <version>1.3.2</version>
             <qgis_minimum_version>4.0</qgis_minimum_version>
             <qgis_maximum_version>4.99</qgis_maximum_version>
             <homepage>https://raw.githubusercontent.com/Pasaltran/FSTools/main/README.txt</homepage>
-            <file_name>fibersense.1.3.1.zip</file_name>
-            <download_url>https://raw.githubusercontent.com/Pasaltran/FSTools/main/release_1.3.1/fibersense.1.3.1.zip</download_url>
+            <file_name>fibersense.1.3.2.zip</file_name>
+            <download_url>https://raw.githubusercontent.com/Pasaltran/FSTools/main/release_1.3.2/fibersense.1.3.2.zip</download_url>
             <icon>https://raw.githubusercontent.com/Pasaltran/FSTools/main/logo.png</icon>
             <author>Scott Buchanan</author>
             <email>scott.buchanan@fibersense.com</email>
             <experimental>False</experimental>
             <deprecated>False</deprecated>
-            <changelog>1.3.1 - The Plugin Manager now shows the new version's changelog
+            <changelog>1.3.2 - Circuit Overlap: matching circuits and exchange lead-in
+* NEW Matching circuits layer: A-B pairs where both carriers propose
+the same path, comparing one circuit with one circuit (default: 50%
+of a circuit's length within the tolerance of the other).
+match_type Same circuit / A along B / B along A.
+* NEW Shared corridor layer: where circuits run together (A-A, B-B and
+A-B), joined into runs with length and circuit count.
+* Optional Exchanges point layer + radius (default 250 m): shared
+corridor touching an exchange is labelled Exchange lead-in, the rest
+Mid-route (labels only, selection unchanged).
+* Circuits gain best_match, best_match_pct, shared_in_set_m and
+exchange_leadin_m. Excel adds Matches and Shared corridor sheets.
+1.3.1 - The Plugin Manager now shows the new version's changelog
 before you upgrade (plugins.xml carries it, filled in by the build).
 1.3.0 - NEW Circuit Overlap Analysis &amp; Selection
 * Compares two candidate circuit sets (A and B): overlap within each set

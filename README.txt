@@ -1,4 +1,4 @@
-FiberSense Plugin Tools - version 1.3.1 (QGIS 4.0 or newer)
+FiberSense Plugin Tools - version 1.3.2 (QGIS 4.0 or newer)
 ===========================================================
 
 Install: QGIS > Plugins > Manage and Install Plugins > Settings > Add
@@ -44,8 +44,13 @@ are never split or changed.
   within the Asset offset instead of circuit length.
   Working CRS (optional): blank = the layers' CRS if projected in metres,
   otherwise the UTM zone of the data. Layers are reprojected in memory only.
+  Matching circuits (default 50%): A-B pairs where one circuit has that share
+  of its own length along ONE circuit of the other set (same proposed path).
+  Exchanges (optional points) + radius (default 250 m): shared corridor that
+  touches an exchange is labelled Exchange lead-in, the rest Mid-route.
   Outputs: Circuits layer (selected, pick order, gain, overlap %, partner,
-  reject_reason), Overlapping pairs and Summary tables, optional Excel.
+  best match, exchange lead-in, reject_reason), Matching circuits and Shared
+  corridor layers, Overlapping pairs and Summary tables, optional Excel.
 
 Circuit Efficiency V2
 ---------------------
