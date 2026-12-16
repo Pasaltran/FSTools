@@ -54,23 +54,76 @@
             <deprecated>False</deprecated>
             <tags>fibersense,poilookup,circuitandsplicebuilder</tags>
         </pyqgis_plugin>
-        <pyqgis_plugin name="FiberSense Toolset" version="1.3.0">
+        <pyqgis_plugin name="FiberSense Toolset" version="1.3.1">
             <description>Collection of FiberSense Tools</description>
             <about>Collection of Tools for FiberSense. Includes Heat Map Generation V3 (built for
             national-scale utility networks), Circuit Efficiency, POI Lookup,
             Circuit Overlap Analysis &amp; Selection, Select Best CRS and Circuit/Splice
             Builder along with some Thames tools. QGIS 4 (Qt6) release; QGIS 3 users are offered 0.3.0.</about>
-            <version>1.3.0</version>
+            <version>1.3.1</version>
             <qgis_minimum_version>4.0</qgis_minimum_version>
             <qgis_maximum_version>4.99</qgis_maximum_version>
             <homepage>https://raw.githubusercontent.com/Pasaltran/FSTools/main/README.txt</homepage>
-            <file_name>fibersense.1.3.0.zip</file_name>
-            <download_url>https://raw.githubusercontent.com/Pasaltran/FSTools/main/release_1.3.0/fibersense.1.3.0.zip</download_url>
+            <file_name>fibersense.1.3.1.zip</file_name>
+            <download_url>https://raw.githubusercontent.com/Pasaltran/FSTools/main/release_1.3.1/fibersense.1.3.1.zip</download_url>
             <icon>https://raw.githubusercontent.com/Pasaltran/FSTools/main/logo.png</icon>
             <author>Scott Buchanan</author>
             <email>scott.buchanan@fibersense.com</email>
             <experimental>False</experimental>
             <deprecated>False</deprecated>
+            <changelog>1.3.1 - The Plugin Manager now shows the new version's changelog
+before you upgrade (plugins.xml carries it, filled in by the build).
+1.3.0 - NEW Circuit Overlap Analysis &amp; Selection
+* Compares two candidate circuit sets (A and B): overlap within each set
+and between them (one-sided shared length per pair, within a
+same-corridor tolerance), unique (de-duplicated) and union lengths.
+* Greedy, repeatable selection of whole circuits: must-keep set, maximum
+overlap %, minimum unique gain per circuit. Optional asset layer to
+select for asset coverage (e.g. trunk mains) instead of length.
+* Works in one projected CRS in metres: the Working CRS input, else the
+layers' own CRS if projected, else the UTM zone of the data.
+* Outputs: Circuits layer (selected, pick order, gain, overlap,
+reject_reason), Overlapping pairs and Summary tables, optional Excel.
+1.2.0 - Heat Map V3: batch, areas and circuit efficiency
+* Several Duct and Utility layers in one run: every Duct x Utility pair
+runs in turn, each in its own "&lt;Duct&gt; vs &lt;Utility&gt;" layer group with
+its own files; a Batch summary table / Batch_summary.xlsx compares them.
+A failed pair is logged and the batch continues.
+* Optional area polygons + name field: results per area plus
+"Outside all areas" (Area column, Summary sheet, one sheet per area).
+* Circuit efficiency (circuit name field, default "name"): per circuit and
+per layer total, utility within each offset, efficiency % and the
+Fiber : Utility ratio (X:1) on an Efficiency sheet.
+* "Max offset only" option: one band, much faster.
+* Outputs now go to one folder (GeoPackage / Excel / KMZ checkboxes).
+Multi-layer inputs have no "Selected features only" option.
+1.1.0 - Heat Map Generation V2 removed; V3 replaces it.
+Heat Map V3 now has the Heat Map toolbar button.
+1.0.2 - Heat Map V3: invalid geometries are checked and fixed. The
+duct is fixed once up front if needed; utility pipes are checked during
+the single network scan (no extra pass). Counts are reported in the log.
+Spatial indexes added to clip inputs (no more index warnings).
+1.0.1 - Heat Map V3: KMZ export no longer fails when a heat map
+contains curved pipes (e.g. Trunk_Mains) in a straight-line layer.
+1.0.0 - First QGIS 4 release (QGIS 4.0 or newer required)
+* NEW Heat Map Generation V3. Runs alongside V2 (unchanged) for comparison.
+- Reads very large utility networks once; pipes away from the duct are
+classified as out of range without geometry processing.
+- Offset bands built from single dissolved buffers (no 0.01 m slivers).
+- Accurate progress bar, Cancel works mid-step.
+- Saves both heat maps to file (V2 saved only the utility heat map).
+- Three-colour mode works above offset 10; results table totals fixed.
+- Option to leave the far utility network out of the output.
+- Curved geometry (e.g. trunk mains) converted for KMZ export.
+- Handles layers in different CRSs; rejects geographic (degree) CRSs.
+* Circuit Efficiency V2: resolves the GRASS provider id at runtime
+(grass7: on QGIS 3, grass: on QGIS 4) with a clear message when GRASS
+is not installed; circuit input limited to line layers.
+* Qt5 to Qt6 conversion: scoped enums, qgis.PyQt imports, exec(),
+distutils removed for Python 3.12.
+0.3.0 - Replaced POILookup with Algorithm based version
+0.2.0 - Added GUI Interactive POI Lookup
+0.1.0 - Initial release</changelog>
             <tags>fibersense,heatmap,circuitoverlap,poilookup,circuitandsplicebuilder</tags>
         </pyqgis_plugin>
         <pyqgis_plugin name="POI Lookup" version="0.2.5">
