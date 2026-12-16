@@ -1,4 +1,4 @@
-FiberSense Plugin Tools - version 1.3.3 (QGIS 4.0 or newer)
+FiberSense Plugin Tools - version 1.3.4 (QGIS 4.0 or newer)
 ===========================================================
 
 Install: QGIS > Plugins > Manage and Install Plugins > Settings > Add
@@ -53,6 +53,23 @@ are never split or changed.
   Outputs: Circuits layer (selected, pick order, gain, overlap %, partner,
   best match, exchange lead-in, reject_reason), Overlapping circuit pairs,
   Shared corridor segments (off by default), Overlapping pairs and Summary tables, optional Excel.
+
+Circuit Port Optimisation (Concatenate & Eliminate)
+---------------------------------------------------
+Reduces the sensing-unit ports a set of circuits needs and shows what each
+decision costs in asset (e.g. trunk main) coverage.
+  Circuit Set A / B (B optional), label, name field, exchange field and/or
+  exchange points (exchange nearest a free circuit end, within the radius).
+  Asset layer + sensing offset (default 10 m).
+  Order: concatenate then eliminate (default) or eliminate then concatenate.
+  Concatenate: circuits from the same exchange share one port; each runs out
+  and back except the longest, within the loss budget (default 0.35 dB/km,
+  10 dB, plus a loss per extra joint).
+  Eliminate: drop the port with the least unique coverage, re-measure, repeat
+  below the minimum (default 2,000 m; blank = rank only, nothing dropped).
+  Outputs: Circuits with decision (styled), Asset coverage lost (lines),
+  Ranking (worst first, coverage lost if dropped down to each row), Summary,
+  optional Excel.
 
 Circuit Efficiency V2
 ---------------------
