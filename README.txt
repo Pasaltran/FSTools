@@ -1,4 +1,4 @@
-FiberSense Plugin Tools - version 1.2.0 (QGIS 4.0 or newer)
+FiberSense Plugin Tools - version 1.3.0 (QGIS 4.0 or newer)
 ===========================================================
 
 Install: QGIS > Plugins > Manage and Install Plugins > Settings > Add
@@ -30,6 +30,22 @@ from the duct are not geometry-processed.
   folder, <Duct>_vs_<Utility>_* GeoPackages, Excel and KMZ (KMZ needs the
   "KML Tools" plugin), and Batch_summary.xlsx for a batch.
   "Include the whole Utility network" off = much smaller output around the duct.
+
+Circuit Overlap Analysis & Selection
+------------------------------------
+Compares two candidate circuit sets (A and B, e.g. two carriers or design
+rounds) and selects whole circuits with as little duplicated coverage as
+possible. A circuit is one feature (one fibre path into one port); circuits
+are never split or changed.
+  Same-corridor tolerance (default 10 m): lines this close share a corridor.
+  Always select Set A or Set B (optional), Maximum overlap % (default 20) and
+  Minimum unique gain (default 500 m) control the greedy selection.
+  Asset layer (optional, e.g. trunk mains): select for asset metres brought
+  within the Asset offset instead of circuit length.
+  Working CRS (optional): blank = the layers' CRS if projected in metres,
+  otherwise the UTM zone of the data. Layers are reprojected in memory only.
+  Outputs: Circuits layer (selected, pick order, gain, overlap %, partner,
+  reject_reason), Overlapping pairs and Summary tables, optional Excel.
 
 Circuit Efficiency V2
 ---------------------
